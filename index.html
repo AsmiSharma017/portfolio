@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asmi Sharma — Backend Engineer & Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --bg-soft:#f8f6fc;
+    --purple-deep:#3f1a78;
+    --purple:#7c3aed;
+    --purple-mid:#9d6ef0;
+    --purple-light:#e7defc;
+    --green:#0fae7d;
+    --green-soft:#d7f5e9;
+    --ink:#1e1b29;
+    --muted:#6e6580;
+    --line:#e7e1f3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--purple-light); color:var(--purple-deep);}
+
+  a{color:inherit;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{
+    font-family:'Fraunces',serif; font-weight:600; font-size:20px;
+    color:var(--purple-deep); text-decoration:none; letter-spacing:-0.02em;
+  }
+  .brand span{color:var(--green);}
+  .navlinks{display:flex; gap:32px; list-style:none; margin:0; padding:0;}
+  .navlinks a{
+    text-decoration:none; font-size:14px; font-weight:500; color:var(--muted);
+    transition:color .2s;
+  }
+  .navlinks a:hover{color:var(--purple);}
+  .nav-cta{
+    background:var(--purple-deep); color:var(--white); padding:9px 18px;
+    border-radius:999px; font-size:13.5px; font-weight:600; text-decoration:none;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--purple);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 64px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(700px 380px at 85% -10%, var(--purple-light) 0%, transparent 70%),
+      radial-gradient(500px 300px at -5% 110%, var(--green-soft) 0%, transparent 70%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--purple);
+    background:var(--purple-light); padding:6px 14px; border-radius:999px;
+    margin-bottom:22px; font-weight:500;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%; background:var(--green);
+    display:inline-block; animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1); opacity:1;}
+    50%{transform:scale(1.5); opacity:0.5;}
+  }
+  h1.display{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(38px,5.2vw,64px);
+    line-height:1.04; letter-spacing:-0.02em; margin:0 0 20px;
+    color:var(--ink);
+  }
+  h1.display em{
+    font-style:italic; font-weight:500;
+    background:linear-gradient(100deg, var(--purple) 20%, var(--green) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    font-size:17px; line-height:1.65; color:var(--muted); max-width:480px; margin-bottom:32px;
+  }
+  .hero-sub strong{color:var(--ink); font-weight:600;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--purple-deep); color:var(--white); padding:13px 26px;
+    border-radius:999px; text-decoration:none; font-weight:600; font-size:14.5px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .2s, background .2s;
+  }
+  .btn-primary:hover{background:var(--purple); transform:translateY(-1px);}
+  .btn-ghost{
+    border:1.5px solid var(--line); color:var(--ink); padding:13px 26px;
+    border-radius:999px; text-decoration:none; font-weight:600; font-size:14.5px;
+    display:inline-flex; align-items:center; gap:8px; transition:border-color .2s, transform .2s;
+    background:var(--white);
+  }
+  .btn-ghost:hover{border-color:var(--purple); transform:translateY(-1px);}
+
+  /* ---------- SIGNATURE: distributed lock diagram ---------- */
+  .lock-viz{
+    position:relative; width:100%; aspect-ratio:1/1; max-width:420px; margin:0 auto;
+  }
+  .lock-viz svg{width:100%; height:100%; overflow:visible;}
+  .lv-line{stroke:var(--purple-light); stroke-width:2;}
+  .lv-line.active{stroke:var(--green); stroke-dasharray:6 5; animation:dash 2.4s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-22;}}
+  .lv-node{fill:var(--white); stroke:var(--purple); stroke-width:2.5;}
+  .lv-node.root{fill:var(--purple-deep); stroke:var(--purple-deep);}
+  .lv-node.locked{stroke:var(--green); animation:lockpulse 2.4s ease-in-out infinite;}
+  @keyframes lockpulse{
+    0%,100%{stroke-width:2.5;}
+    50%{stroke-width:5; filter:drop-shadow(0 0 6px rgba(15,174,125,0.55));}
+  }
+  .lv-label{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; fill:var(--muted);
+  }
+  .lv-caption{
+    text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px;
+    color:var(--muted); margin-top:14px;
+  }
+  .lv-caption b{color:var(--green); font-weight:600;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  .section-head{margin-bottom:48px; max-width:600px;}
+  .kicker{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--green);
+    font-weight:500; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:12px;
+    display:block;
+  }
+  h2.section-title{
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,3.4vw,38px);
+    letter-spacing:-0.01em; margin:0 0 14px; color:var(--ink);
+  }
+  .section-desc{color:var(--muted); font-size:15.5px; line-height:1.65;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-soft);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .about-body p{font-size:15.5px; line-height:1.75; color:var(--ink); margin:0 0 18px;}
+  .stat-row{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .stat-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .stat-num{
+    font-family:'Fraunces',serif; font-size:30px; font-weight:600; color:var(--purple-deep);
+    line-height:1;
+  }
+  .stat-num.green{color:var(--green);}
+  .stat-label{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.4;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .skill-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+    transition:border-color .2s, transform .2s;
+  }
+  .skill-card:hover{border-color:var(--purple-mid); transform:translateY(-3px);}
+  .skill-card h3{
+    font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin:0 0 14px;
+    color:var(--purple-deep);
+  }
+  .tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--bg-soft);
+    border:1px solid var(--line); padding:5px 11px; border-radius:999px; color:var(--ink);
+  }
+  .tag.g{background:var(--green-soft); border-color:transparent; color:#0a7a58;}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{background:var(--bg-soft);}
+  .project-list{display:flex; flex-direction:column; gap:20px;}
+  .project-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; display:grid; grid-template-columns:auto 1fr auto; gap:28px; align-items:start;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .project-card:hover{border-color:var(--purple-mid); box-shadow:0 8px 28px -12px rgba(124,58,237,0.25);}
+  .project-index{
+    font-family:'Fraunces',serif; font-size:14px; color:var(--purple-mid); font-weight:600;
+    padding-top:2px;
+  }
+  .project-title{
+    font-family:'Fraunces',serif; font-size:21px; font-weight:600; margin:0 0 8px; color:var(--ink);
+  }
+  .project-desc{font-size:14.5px; color:var(--muted); line-height:1.65; margin:0 0 14px;}
+  .project-tags{display:flex; flex-wrap:wrap; gap:7px;}
+  .project-link{
+    align-self:center; font-size:13px; font-weight:600; color:var(--purple-deep);
+    text-decoration:none; white-space:nowrap; border:1.5px solid var(--purple-light);
+    padding:9px 16px; border-radius:999px; transition:background .2s, color .2s;
+  }
+  .project-link:hover{background:var(--purple-deep); color:var(--white); border-color:var(--purple-deep);}
+
+  /* ---------- CONTENT / CREATOR ---------- */
+  .creator-card{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden;
+  }
+  .creator-visual{
+    background:linear-gradient(135deg, var(--purple-deep), var(--purple) 60%, var(--green));
+    padding:40px; display:flex; flex-direction:column; justify-content:center; color:var(--white);
+    min-height:220px;
+  }
+  .creator-visual .yt-tag{
+    font-family:'JetBrains Mono',monospace; font-size:12px; opacity:0.85; margin-bottom:10px;
+  }
+  .creator-visual h3{
+    font-family:'Fraunces',serif; font-size:26px; font-weight:600; margin:0 0 8px;
+  }
+  .creator-visual p{font-size:13.5px; opacity:0.9; margin:0;}
+  .creator-text{padding:40px; display:flex; flex-direction:column; justify-content:center;}
+  .creator-text p{font-size:14.5px; line-height:1.7; color:var(--muted); margin:0 0 18px;}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .achieve-row{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .achieve-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px; text-align:left;
+  }
+  .achieve-card .dot{
+    width:9px; height:9px; border-radius:50%; background:var(--green); margin-bottom:14px;
+  }
+  .achieve-card h4{font-size:14.5px; font-weight:600; margin:0 0 6px; color:var(--ink);}
+  .achieve-card p{font-size:12.5px; color:var(--muted); margin:0; line-height:1.5;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--purple-deep); color:var(--white); text-align:center;
+    border-radius:24px; margin:0 32px 88px; padding:72px 32px;
+    position:relative; overflow:hidden;
+  }
+  .contact::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(500px 260px at 15% 0%, rgba(15,174,125,0.35), transparent 70%);
+  }
+  .contact-inner{position:relative; max-width:560px; margin:0 auto;}
+  .contact h2{
+    font-family:'Fraunces',serif; font-size:clamp(28px,4vw,40px); font-weight:600; margin:0 0 16px;
+  }
+  .contact p{font-size:15.5px; opacity:0.85; margin:0 0 34px; line-height:1.6;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .contact-links a{
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25);
+    padding:12px 22px; border-radius:999px; text-decoration:none; color:var(--white);
+    font-weight:600; font-size:14px; transition:background .2s;
+  }
+  .contact-links a:hover{background:var(--green); border-color:var(--green);}
+
+  footer{
+    text-align:center; padding:0 0 48px; font-size:13px; color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  @media (max-width:840px){
+    .hero-grid{grid-template-columns:1fr;}
+    .lock-viz{order:-1; max-width:280px; margin-bottom:20px;}
+    .about-grid{grid-template-columns:1fr; gap:36px;}
+    .skill-groups{grid-template-columns:1fr;}
+    .project-card{grid-template-columns:1fr; gap:14px;}
+    .project-link{justify-self:start;}
+    .creator-card{grid-template-columns:1fr;}
+    .achieve-row{grid-template-columns:1fr 1fr;}
+    .navlinks{display:none;}
+    .contact{margin:0 16px 64px; padding:52px 24px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">Asmi<span>.</span>dev</a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#creator">Creator</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">OPEN TO SDE ROLES · 2027 GRAD</span>
+        <h1 class="display">Backend systems<br>that stay <em>locked</em>,<br>never blocked.</h1>
+        <p class="hero-sub">I'm <strong>Asmi Sharma</strong> — a CS Engineering student building real-time, distributed backend systems with Java, Node.js, Redis, and Socket.IO. Also pursuing a BS in Data Science at IIT&nbsp;Madras, and running a 350K+ view YouTube channel on the side.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://github.com/AsmiSharma017" target="_blank" rel="noopener">View GitHub →</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/asmi17" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="lock-viz">
+          <svg viewBox="0 0 300 300">
+            <!-- connecting lines -->
+            <line class="lv-line active" x1="150" y1="150" x2="150" y2="55"/>
+            <line class="lv-line" x1="150" y1="150" x2="60" y2="115"/>
+            <line class="lv-line active" x1="150" y1="150" x2="240" y2="115"/>
+            <line class="lv-line" x1="150" y1="150" x2="70" y2="220"/>
+            <line class="lv-line" x1="150" y1="150" x2="230" y2="220"/>
+            <line class="lv-line" x1="60" y1="115" x2="150" y2="55"/>
+            <line class="lv-line" x1="240" y1="115" x2="150" y2="55"/>
+
+            <!-- root node -->
+            <circle class="lv-node root" cx="150" cy="150" r="15"/>
+            <text class="lv-label" x="150" y="178" text-anchor="middle">seat_root</text>
+
+            <!-- children -->
+            <circle class="lv-node locked" cx="150" cy="55" r="11"/>
+            <text class="lv-label" x="150" y="38" text-anchor="middle">A12</text>
+
+            <circle class="lv-node" cx="60" cy="115" r="11"/>
+            <text class="lv-label" x="42" y="100" text-anchor="middle">A11</text>
+
+            <circle class="lv-node locked" cx="240" cy="115" r="11"/>
+            <text class="lv-label" x="258" y="100" text-anchor="middle">A13</text>
+
+            <circle class="lv-node" cx="70" cy="220" r="11"/>
+            <text class="lv-label" x="50" y="240" text-anchor="middle">B04</text>
+
+            <circle class="lv-node" cx="230" cy="220" r="11"/>
+            <text class="lv-label" x="250" y="240" text-anchor="middle">B05</text>
+          </svg>
+        </div>
+        <p class="lv-caption">Redis distributed lock, live · seats <b>A12</b> &amp; <b>A13</b> held</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-body">
+        <span class="kicker">Who I am</span>
+        <h2 class="section-title">Two degrees, one obsession with things that shouldn't break.</h2>
+        <p>I'm a Computer Science Engineering student at <strong>Chitkara University</strong> (CGPA 9.22), graduating May 2027, while also completing a <strong>BS in Data Science from IIT Madras</strong>. Most of my time goes into backend and distributed systems — the kind of problems where two people try to book the same seat at once, and something has to decide who wins.</p>
+        <p>Outside of code, I co-run <strong>Aum &amp; Asmi</strong>, a YouTube channel on AI tools and tech, and host study-with-me livestreams for a growing community. I like that the two sides balance each other — one is precise and invisible, the other is expressive and public.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num">9.22</div><div class="stat-label">CGPA, CS Engineering @ Chitkara University</div></div>
+        <div class="stat-card"><div class="stat-num green">350+</div><div class="stat-label">LeetCode problems solved</div></div>
+        <div class="stat-card"><div class="stat-num">350K+</div><div class="stat-label">Views on Aum &amp; Asmi, YouTube</div></div>
+        <div class="stat-card"><div class="stat-num green">2027</div><div class="stat-label">Expected graduation</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Toolbox</span>
+        <h2 class="section-title">What I build with</h2>
+        <p class="section-desc">Backend-first, with enough full-stack range to ship a whole product end to end.</p>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-card">
+          <h3>Backend &amp; Systems</h3>
+          <div class="tag-list">
+            <span class="tag">Java</span>
+            <span class="tag">Node.js</span>
+            <span class="tag g">Redis</span>
+            <span class="tag g">Socket.IO</span>
+            <span class="tag">GraphQL</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Full-Stack &amp; Web</h3>
+          <div class="tag-list">
+            <span class="tag">React</span>
+            <span class="tag">Express</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Railway</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Foundations</h3>
+          <div class="tag-list">
+            <span class="tag">DSA</span>
+            <span class="tag">OS &amp; Concurrency</span>
+            <span class="tag">System Design</span>
+            <span class="tag">OOP</span>
+            <span class="tag g">Distributed Locking</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Selected work</span>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-desc">A few things I've built end-to-end, from data model to deploy.</p>
+      </div>
+      <div class="project-list">
+
+        <div class="project-card">
+          <div class="project-index">01</div>
+          <div>
+            <h3 class="project-title">Natyalok</h3>
+            <p class="project-desc">Real-time seat booking system that prevents double-booking under concurrent load, using Redis distributed locking so two users can never claim the same seat, with live seat-map updates pushed over Socket.IO.</p>
+            <div class="project-tags">
+              <span class="tag g">Redis</span><span class="tag">Socket.IO</span><span class="tag">Node.js</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/AsmiSharma017" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-index">02</div>
+          <div>
+            <h3 class="project-title">CampusLink</h3>
+            <p class="project-desc">Multi-role placement portal connecting students, recruiters, and admins, with a GraphQL API layer over MySQL and role-based access — deployed with Firebase auth and a fully env-driven config for cross-platform builds.</p>
+            <div class="project-tags">
+              <span class="tag">GraphQL</span><span class="tag">MySQL</span><span class="tag">React</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/AsmiSharma017" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-index">03</div>
+          <div>
+            <h3 class="project-title">Ravi Medicose</h3>
+            <p class="project-desc">A full pharmacy ordering site built for my father's real shop — medicine catalogue, cart, UPI QR checkout, WhatsApp order confirmation, and a Google Apps Script backend that logs every order straight to Sheets.</p>
+            <div class="project-tags">
+              <span class="tag">Google Apps Script</span><span class="tag">Vercel</span><span class="tag g">UPI</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://papa-plum.vercel.app" target="_blank" rel="noopener">Visit Live Site</a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-index">04</div>
+          <div>
+            <h3 class="project-title">Linux Cronjob Scheduler</h3>
+            <p class="project-desc">A team systems project (PID-08) implementing a custom cron-style job scheduler on Linux — covering process scheduling, shell scripting, and job persistence.</p>
+            <div class="project-tags">
+              <span class="tag">Shell</span><span class="tag">Linux</span><span class="tag">Scheduling</span>
+            </div>
+          </div>
+          <a class="project-link" href="https://github.com/AsmiSharma017/Linux-Cronjob-Scheduler" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR -->
+  <section id="creator">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Off the clock</span>
+        <h2 class="section-title">Also building in public</h2>
+      </div>
+      <div class="creator-card">
+        <div class="creator-visual">
+          <span class="yt-tag">YOUTUBE · AUM &amp; ASMI</span>
+          <h3>350K+ views, one channel.</h3>
+          <p>AI tools, tech, and lifestyle content — plus study-with-me livestreams for a growing community.</p>
+        </div>
+        <div class="creator-text">
+          <p>Running a channel taught me the other half of building things: not just making them work, but making them worth watching. From thumbnail design to editing workflows, I treat content the same way I treat code — iterate until it's clean.</p>
+          <p>Currently working toward YouTube Partner Program monetization and exploring collaborations with Indian D2C brands.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="achieve">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Proof of work</span>
+        <h2 class="section-title">Certifications &amp; wins</h2>
+      </div>
+      <div class="achieve-row">
+        <div class="achieve-card"><div class="dot"></div><h4>NCA 6</h4><p>Nutanix Certified Associate, Apr 2026</p></div>
+        <div class="achieve-card"><div class="dot"></div><h4>Stellar Gateway</h4><p>Hackathon winner</p></div>
+        <div class="achieve-card"><div class="dot"></div><h4>TechInnovate 2024</h4><p>Hackathon winner</p></div>
+        <div class="achieve-card"><div class="dot"></div><h4>McKinsey Forward</h4><p>Program completed</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="wrap">
+    <div class="contact" id="contact">
+      <div class="contact-inner">
+        <h2>Let's build something.</h2>
+        <p>Open to backend and full-stack SDE roles, internships, and interesting collaborations.</p>
+        <div class="contact-links">
+          <a href="https://github.com/AsmiSharma017" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/asmi17" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:asmi10266@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>© 2026 Asmi Sharma · built with intent, not a template</footer>
+
+</body>
+</html>
